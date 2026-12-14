@@ -17,7 +17,7 @@
 // @license      MIT
 // ==/UserScript==
 
-(async function() {
+(async function () {
 
 	if (window.browser == undefined && window.chrome !== undefined) window.browser = window.chrome;
 
@@ -104,14 +104,14 @@
 		}
 		return metadata;
 	}
-	const {homepage, name, version} = getMetadata();
+	const { homepage, name, version } = getMetadata();
 
 	const Config = {
 		set: async (key, value) => {
 			if (typeof GM_setValue !== "undefined") {
 				GM_setValue(key, value);
 			} else if (typeof browser !== "undefined") {
-				await browser.storage.sync.set({[key]: value});
+				await browser.storage.sync.set({ [key]: value });
 			}
 		},
 		get: async (key) => {
@@ -139,7 +139,7 @@
 			if (typeof GM_setValue !== "undefined") {
 				GM_setValue(key, value);
 			} else if (typeof browser !== "undefined") {
-				await browser.storage.local.set({[key]: value});
+				await browser.storage.local.set({ [key]: value });
 			}
 		},
 		get: async (appid) => {
@@ -150,7 +150,7 @@
 			} else if (typeof browser !== "undefined") {
 				value = (await browser.storage.local.get(key))[key];
 			}
-			const {aidisclosure, updated: updatedString} = value || {};
+			const { aidisclosure, updated: updatedString } = value || {};
 			const updated = new Date(updatedString).getTime();
 			const age = Date.now() - updated;
 			if (age < (aidisclosure ? 30 : 7) * 24 * 60 * 60 * 1000 && (!lastUpdate || updated > lastUpdate)) {
@@ -161,7 +161,7 @@
 
 	function html(strings, ...values) {
 		const template = document.createElement("template");
-		template.innerHTML = String.raw({raw: strings}, ...values).trim();
+		template.innerHTML = String.raw({ raw: strings }, ...values).trim();
 		const nodes = template.content.childNodes;
 		return nodes.length === 1 ? nodes[0] : nodes;
 	}
@@ -353,10 +353,10 @@
 			`;
 			const content = container.querySelector(".block_content");
 			const options = [
-				{value: "blur", label: "Blur games with AI disclosure"},
-				{value: "hide", label: "Hide games with AI disclosure"}
+				{ value: "blur", label: "Blur games with AI disclosure" },
+				{ value: "hide", label: "Hide games with AI disclosure" }
 			];
-			options.forEach(({value, label}) => {
+			options.forEach(({ value, label }) => {
 				const option = html`
 					<div class="tab_filter_control_row" data-param="aiwarning_filter" data-value="${value}" data-clientside="1">
 						<span data-panel="{&quot;focusable&quot;:true,&quot;clickOnActivate&quot;:true}" role="button" class="tab_filter_control tab_filter_control_include " data-param="aiwarning_filter" data-value="${value}" data-clientside="1" data-gpfocus="item">
@@ -423,7 +423,7 @@
 					AIDisclosureCache.set(appid, aidisclosure);
 				}
 				if (aidisclosure) row.classList.add("aiwarning_hasdisclosure");
-			} catch(error) {
+			} catch (error) {
 				console.error(`Check for ${msg.aidisclosure.english} of App ${appid} failed.`, error);
 				row.classList.add("aiwarning_failed");
 			} finally {
@@ -435,6 +435,6 @@
 			rows.forEach(row => check(row));
 		}
 		const observer = new MutationObserver(findNew);
-		observer.observe(search_results, {childList: true, subtree: true});
+		observer.observe(search_results, { childList: true, subtree: true });
 	}
 })();
