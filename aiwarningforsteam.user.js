@@ -260,9 +260,35 @@
 			document.body.append(container);
 		}
 
+		function createStickyMessage(message) {
+			const banner = document.createElement('div');
+
+			banner.textContent = `⚡ ${message} ⚡`;
+
+			Object.assign(banner.style, {
+				position: 'sticky',
+				top: '0px',
+				zIndex: '99999',
+				padding: '10px',
+				boxSizing: 'border-box',
+				backgroundColor: '#333333',
+				color: 'orange',
+				textAlign: 'center',
+				fontSize: '14px',
+				fontWeight: 'bold'
+			});
+
+			document.body.prepend(banner);
+
+			return banner;
+		}
+
 		const header = findAIDisclosureHeader();
 		const warning = document.querySelector(".aiwarning_container");
-		if (header && !warning) createWarning(header);
+		if (header && !warning) {
+			createWarning(header);
+			createStickyMessage('AI disclosure');
+		}
 		const appid = window.location.pathname.match("^/app/(?<appid>\\d+)")?.groups.appid;
 		if (appid) AIDisclosureCache.set(appid, !!header);
 	}
